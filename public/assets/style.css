@@ -67,6 +67,12 @@ html[lang=he] body{font-size:1.08em;line-height:1.75}
 [dir=rtl] .nums th,[dir=rtl] .nums td{text-align:right}
 @media(max-width:640px){[dir=rtl] .lang{margin-right:0}}
 
+/*moves*/
+.mvtop{display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:28px;align-items:start;margin:20px 0}.mvtop>div{text-align:center}.mvphoto{width:100%;height:auto;border-radius:12px;box-shadow:0 4px 18px rgba(74,26,53,.2)}
+.mvsteps{text-align:left;margin:16px 0 0}.mvsteps dt{font:700 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--plum);margin-top:14px}.mvsteps dd{margin:2px 0 0}
+.mv{text-decoration:none;color:var(--ink)}.dz h3 a{color:var(--plum)}.daymoves{margin:24px 0}.daymoves h2{text-align:center}.vid{text-align:center}
+@media(max-width:700px){.mvtop{grid-template-columns:1fr}}
+
 /*sidebar*/
 .shell{display:grid;grid-template-columns:minmax(0,720px) 300px;gap:32px;justify-content:center;max-width:1200px;margin:0 auto;padding:0 16px}
 .shell .col{min-width:0}

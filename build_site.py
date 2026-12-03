@@ -68,8 +68,8 @@ def page(path,title,desc,body,active='',extra_head='',main_class=''):
     h=f'''<!doctype html><html lang="en" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="rating" content="adult"><meta name="robots" content="index,follow">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="https://pelvispower.org/assets/cover.jpg"><meta name="theme-color" content="#4a1a35">
-<link rel="icon" href="/assets/pics/the-full-lift.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">{'' if (path=='/404.html' or path.startswith('/men/') and path!='/men/') else i18n.alternates(path)}{extra_head}</head><body>
-<header class="top"><a class="brand" href="/">PelvisPower</a><nav>{nav(active)}</nav>{'' if path=='/404.html' else i18n.switcher('/men/' if path.startswith('/men/') else path,'en')}</header>
+<link rel="icon" href="/assets/pics/the-full-lift.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">{'' if (path=='/404.html' or (path.startswith('/men/') and path!='/men/') or path.startswith('/women/moves/')) else i18n.alternates(path)}{extra_head}</head><body>
+<header class="top"><a class="brand" href="/">PelvisPower</a><nav>{nav(active)}</nav>{'' if path=='/404.html' else i18n.switcher('/men/' if path.startswith('/men/') else '/women/' if path.startswith('/women/moves/') else path,'en')}</header>
 <main class="{main_class}">{body}</main>
 <footer><p>PelvisPower, by Georgia Gamajova and Robert Hardwicke. Part of <a href="https://carnal.nowlej.com/">Carnal NOWlej</a>. Companion to <a href="https://dressforcaress.com/">Dress for Caress</a>.</p>
 <p>This is a friendly fitness and pleasure guide and is no substitute for medical care. Pain, unexplained bleeding or pelvic pressure deserve a visit with a pelvic floor physical therapist or a doctor.</p></footer>
@@ -181,6 +181,7 @@ page('/women/leaders/','Leaders and Classes | PelvisPower','How to lead PelvisPo
 # ---------- Men
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_men.py')).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_journal.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'build_moves.py')).read())
 # ---------- Together
 tg='''<p class="kick">Better together</p><h1>Train Together</h1><p class="sub">Same Day, same mats, big smiles</p><article>
 <h2>Side by side</h2><p>You and a partner train the same Day, one in PelvisPower for Women and one in PelvisPower for Men. Count each other's reps, cheer, and compare numbers over coffee.</p>
