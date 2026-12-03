@@ -71,6 +71,9 @@ export default {
       const r = await env.ASSETS.fetch(req); const h = new Headers(r.headers); h.set('cache-control', 'private, no-store'); return new Response(r.body, {status: r.status, headers: h});
     }
 
+    // permanent pages printed in the books (QR codes): moves and days stay open to anyone with the link, before and after the free period
+    if (/^\/(women|men)\/(moves(\/[a-z-]+)?|day-(0[1-9]|[12][0-9]|30))\/?$/.test(path)) return env.ASSETS.fetch(req);
+
     // course pages: everything under /women/ and /men/ except the landing page itself
     const gm = new RegExp('^\\/' + LANGRE + '(women|men)\\/[^\\/].*$').exec(path);
     if (gm) {
